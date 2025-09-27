@@ -12,9 +12,9 @@ export default async function Home() {
           <p>Login user: {session.user?.name}</p>
           <img src={session.user?.image as string} alt="user image" />
           <form
-            action={async  () =>{
-              "use server"
-              await signOut()
+            action={async () => {
+              "use server";
+              await signOut();
             }}
             className="my-2"
           >
@@ -31,14 +31,11 @@ export default async function Home() {
           <p>Login</p>
           <form
             action={async () => {
-              "use server"
-              await signIn("google")
-            }}>
-            <button
-              type="submit"
-            >
-              Signin with Google
-            </button>
+              "use server";
+              await signIn("google");
+            }}
+          >
+            <button type="submit">Signin with Google</button>
           </form>
         </div>
       )}
