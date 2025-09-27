@@ -1,16 +1,23 @@
-import { signIn, auth, signOut } from "@/auth";
+import Image from "next/image";
+import { auth, signIn, signOut } from "@/auth";
 
 export default async function Home() {
   const session = await auth();
-
-  console.log(session);
 
   return (
     <>
       {session !== null ? (
         <div>
           <p>Login user: {session.user?.name}</p>
-          <img src={session.user?.image as string} alt="user image" />
+          {session.user?.image && (
+            <Image
+              src={session.user.image}
+              alt={session.user.name ?? "user image"}
+              width={48}
+              height={48}
+              priority
+            />
+          )}
           <form
             action={async () => {
               "use server";
